@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>MATHEMATICS 1 - Quarter 4 Week 1</title>
+<style>
+body { font-family: Arial; margin: 0; padding: 0; background: #e6f2ff; }
+.center-screen {
+  display: flex; flex-direction: column; justify-content: center; align-items: center;
+  height: 100vh; text-align: center;
+}
+h1 { font-size: 50px; color: #0066cc; margin-bottom: 40px; }
+button.play-now {
+  background-color: #0066cc; color: white; font-size: 28px; padding: 20px 60px;
+  border: none; border-radius: 10px; cursor: pointer;
+}
+button { margin: 5px 5px 15px 0; padding: 12px 25px; font-size: 20px; cursor: pointer; }
+.week-content { padding: 20px; max-width: 900px; margin: auto; }
+h2 { color: #0066cc; font-size: 28px; margin-top: 40px; }
+h3 { font-size: 24px; }
+p.story { text-align: justify; font-size: 20px; line-height: 1.6; background-color: #cce0ff; padding: 15px; border-radius: 8px; }
+.feedback { font-weight: bold; margin-bottom: 20px; font-size: 20px; }
+.score { font-weight: bold; font-size: 22px; margin: 20px 0; }
+.week { display: none; }
+.timer { font-weight: bold; font-size: 22px; color: red; margin-bottom: 20px; }
+</style>
+</head>
+<body>
+
+<!-- START SCREEN -->
+<div id="startScreen" class="center-screen">
+  <h1>MATHEMATICS 1 - Quarter 4 Week 1</h1>
+  <button class="play-now" onclick="startGame()">Play Now</button>
+</div>
+
+<div id="gameContent" class="week-content" style="display:none;">
+  <div class="timer" id="timer">Time Remaining: 05:00</div>
+
+  <!-- MATHEMATICS Week 1 -->
+  <div class="week" id="week1">
+    <h2>MATHEMATICS 1: Pizza and Fractions</h2>
+    <p class="story">
+      Si Coco at Cara ay magkapatid na paborito ang pizza. Isang araw pinasalubungan sila ng kanilang tatay. 
+      Hinati naman ni Nanay Cela ang pizza sa dalawang pantay na bahagi. “Ang kalahati ay para sa inyong dalawang magkapatid at ang kalahati ay para sa inyong mga kalaro,” wika ni Nanay Cela.
+      “Nanay, gusto din po naming bigyan ng pizza ang iba pa po naming kaibigan para matikman din po nila,” sambit ng magkapatid. 
+      “Napakabait naman ng aking mga anak. Sige at hahatiin ulit ang kalahati sa dalawang pantay na bahagi pa,” tugon naman ni Nanay Cela.
+      “Ngayon ay may apat na tayong pantay na bahagi. Ang bawat bahagi ay tinatawag na isang kwarter,” paliwanag pa ni Nanay.
+    </p>
+
+    <h3>1. Ano ang pamagat ng kwento?</h3>
+    <button onclick="checkAnswer(1,'A')">A. Pusa</button>
+    <button onclick="checkAnswer(1,'B')">B. Pizza</button>
+    <button onclick="checkAnswer(1,'C')">C. Pita</button>
+    <button onclick="checkAnswer(1,'D')">D. Pinya</button>
+    <p class="feedback" id="feedback1"></p>
+
+    <h3>2. Sino ang magkapatid sa kwento?</h3>
+    <button onclick="checkAnswer(2,'A')">A. Cici at Cara</button>
+    <button onclick="checkAnswer(2,'B')">B. Coco at Cara</button>
+    <button onclick="checkAnswer(2,'C')">C. Ciri at Cita</button>
+    <button onclick="checkAnswer(2,'D')">D. Coco at Caca</button>
+    <p class="feedback" id="feedback2"></p>
+
+    <h3>3. Kung sina Coco at Cara ay kumain ng tig-isang kwarter ng pizza, magkano ang natitirang pizza?</h3>
+    <button onclick="checkAnswer(3,'A')">A. 1</button>
+    <button onclick="checkAnswer(3,'B')">B. 1/3</button>
+    <button onclick="checkAnswer(3,'C')">C. 1/2</button>
+    <button onclick="checkAnswer(3,'D')">D. 1/4</button>
+    <p class="feedback" id="feedback3"></p>
+
+    <h3>4. Bakit sa tingin mo ay hinati muna ng nanay ni Coco at Cara ang pizza sa kalahati, sa halip na sa mga kwarter?</h3>
+    <button onclick="checkAnswer(4,'A')">A. Mas madaling hatiin</button>
+    <button onclick="checkAnswer(4,'B')">B. Maganda tingnan</button>
+    <button onclick="checkAnswer(4,'C')">C. Mas malinamnam kainin</button>
+    <button onclick="checkAnswer(4,'D')">D. Wala sa nabanggit</button>
+    <p class="feedback" id="feedback4"></p>
+
+    <h3>5. Placeholder Question – Update later</h3>
+    <button onclick="checkAnswer(5,'A')">A. Answer A</button>
+    <button onclick="checkAnswer(5,'B')">B. Answer B</button>
+    <button onclick="checkAnswer(5,'C')">C. Answer C</button>
+    <button onclick="checkAnswer(5,'D')">D. Answer D</button>
+    <p class="feedback" id="feedback5"></p>
+
+    <div class="score" id="score1" style="display:none;"></div>
+    <button onclick="calculateScore(1)">See Score</button>
+    <button onclick="resetWeek(1)">Try Again</button>
+  </div>
+</div>
+
+<script>
+let timerInterval;
+let timeRemaining = 300; // 5 minutes
+
+function startGame(){
+  document.getElementById('startScreen').style.display='none';
+  document.getElementById('gameContent').style.display='block';
+  showWeek(1);
+  startTimer();
+}
+
+function showWeek(week){
+  const weeks = document.querySelectorAll('.week');
+  weeks.forEach(w=>w.style.display='none');
+  document.getElementById('week'+week).style.display='block';
+}
+
+// Correct answers for MATHEMATICS Week 1
+const answers = {1:'B',2:'B',3:'C',4:'C',5:'A'};
+
+function checkAnswer(qNum, choice){
+  const fb=document.getElementById('feedback'+qNum);
+  const utterance = new SpeechSynthesisUtterance();
+  if(choice===answers[qNum]){
+    fb.textContent='✅ Correct!';
+    fb.style.color='green';
+    utterance.text = "Correct";
+  } else {
+    fb.textContent='❌ Please try again!';
+    fb.style.color='red';
+    utterance.text = "Please try again";
+  }
+  speechSynthesis.speak(utterance);
+}
+
+function calculateScore(week){
+  let score=0;
+  for(let i=1;i<=5;i++){
+    const fb=document.getElementById('feedback'+i).textContent;
+    if(fb.includes('Correct')) score++;
+  }
+  document.getElementById('score'+week).textContent=`You scored ${score}/5 correct answers!`;
+  document.getElementById('score'+week).style.display='block';
+}
+
+function resetWeek(week){
+  for(let i=1;i<=5;i++){
+    document.getElementById('feedback'+i).textContent='';
+  }
+  document.getElementById('score'+week).style.display='none';
+  timeRemaining = 300;
+  startTimer();
+}
+
+function startTimer(){
+  clearInterval(timerInterval);
+  const timerDisplay = document.getElementById('timer');
+  timerInterval = setInterval(()=>{
+    let min = Math.floor(timeRemaining/60);
+    let sec = timeRemaining%60;
+    timerDisplay.textContent = `Time Remaining: ${min.toString().padStart(2,'0')}:${sec.toString().padStart(2,'0')}`;
+    if(timeRemaining<=0){
+      clearInterval(timerInterval);
+      alert("Time is up!");
+    }
+    timeRemaining--;
+  },1000);
+}
+</script>
+
+</body>
+</html>
